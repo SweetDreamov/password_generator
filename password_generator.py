@@ -6,12 +6,17 @@ def generate_password():
     '''Функция генерации пароля'''
 
     # Запрашиваем длину пароля
-    length = int(input("Введите длину пароля: "))
+    while True:
+        user_input = input("Введите длину пароля: ")
+        if not user_input.isdigit():
+            print("Ошибка: нужно ввести положительное число.")
+            continue
 
-    # Проверяем минимально возможную длину (4 — по одному символу каждого типа)
-    if length < 4:
-        print("Длина пароля должна быть не меньше 4.")
-        return
+        length = int(user_input)
+        if length < 4:
+            print("Ошибка: длина пароля должна быть не меньше 4.")
+            continue
+        break
 
     # Наборы символов
     lowercase = string.ascii_lowercase
